@@ -2,17 +2,16 @@
 max_iterations: 100  # Increased iterations
 checkpoint_interval: 10
 log_level: "INFO"
+log_dir: "logs"  # Added logging directory
 
 # LLM configuration
 llm:
   primary_model: "google/gemini-2.0-flash-001"
-  # primary_model: "llama3.1-8b"
   primary_model_weight: 0.8
   secondary_model: "anthropic/claude-3.7-sonnet"
-  # secondary_model: "llama-4-scout-17b-16e-instruct"
   secondary_model_weight: 0.2
   api_base: "https://openrouter.ai/api/v1"
-  # api_base: "https://api.cerebras.ai/v1"
+  api_key: "your_api_key_here"  # Placeholder for API key
   temperature: 0.7
   top_p: 0.95
   max_tokens: 8192
@@ -42,6 +41,7 @@ database:
   num_islands: 4
   elite_selection_ratio: 0.3
   exploitation_ratio: 0.7
+  mutation_rate: 0.1  # New parameter: probability of random mutation
 
 # Evaluator configuration
 evaluator:

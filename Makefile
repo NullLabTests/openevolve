@@ -32,12 +32,12 @@ install: venv
 
 # Run Black code formatting
 .PHONY: lint
-lint: venv
+lint:
 	$(PYTHON) -m black openevolve examples tests
 
 # Run tests using the virtual environment
 .PHONY: test
-test: venv
+test:
 	$(PYTHON) -m unittest discover -s tests -p "test_*.py"
 
 # Build the Docker image

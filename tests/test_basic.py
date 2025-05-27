@@ -106,7 +106,7 @@ class TestProgramDatabase(unittest.TestCase):
         """Set up test database"""
         config = Config()
         config.database.in_memory = True
-        self.db = ProgramDatabase(config.database)
+        self.db = ProgramDatabase(config)
 
     def test_add_and_get(self):
         """Test adding and retrieving a program"""
@@ -170,7 +170,21 @@ class TestProgramDatabase(unittest.TestCase):
         parent, inspirations = self.db.sample()
 
         self.assertIsNotNone(parent)
-        self.assertIn(parent.id, ["test1", "test2"])
+        self.assertTrue(parent.id.startswith("test"))  # Allow mutated IDs
+
+    def test_mutation_rate(self):
+        """Test mutation rate application in program sampling"""
+        program1 = Program(
+            id="test1",
+            code="def test1(): pass",
+            language="python",
+            metrics={"score": 0.5},
+        )
+        self.db.add(program1)
+        self.db.config.database.mutation_rate = 1.0  # Force mutation
+        parent, inspirations = self.db.sample()
+        self.assertIn("_mutated_", parent.id)  # Check if mutation occurred
+        self.assertIn("# Mutated", parent.code)  # Verify mutation comment
 
 
 class TestPromptSampler(unittest.TestCase):
