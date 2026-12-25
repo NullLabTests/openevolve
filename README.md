@@ -1,4 +1,10 @@
-# OpenEvolve
+# OpenEvolve (experimental fork snapshot)
+
+> **Fork note:** This repository is a May 2025 experimental snapshot of
+> [codelion/openevolve](https://github.com/codelion/openevolve), with local
+> prototype changes to configuration, database, and controller code. It is not
+> maintained as a general-purpose fork; use upstream for the canonical project.
+> The original upstream documentation follows for reference.
 
 An open-source implementation of the AlphaEvolve system described in the Google DeepMind paper "AlphaEvolve: A coding agent for scientific and algorithmic discovery" (2025).
 
